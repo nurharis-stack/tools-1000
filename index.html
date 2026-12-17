@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="1000+ tools bermanfaat untuk Android: kalkulator, teks, gambar, generator, developer, keamanan, AI, dan seru-seruan. Ringan dan offline.">
+<meta name="theme-color" content="#0f766e">
+<title>Tools Serbaguna - 1000+ Tools untuk Android</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="goHome" aria-label="Beranda">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">Tools<span class="brand-accent">1000+</span></span>
+    </button>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnFavView" aria-label="Favorit" title="Favorit">♡</button>
+      <button class="icon-btn" id="btnAiSettings" aria-label="Pengaturan AI" title="AI">🤖</button>
+      <button class="icon-btn" id="btnTheme" aria-label="Tema" title="Tema">◐</button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-ico">⌕</span>
+      <input id="search" type="search" placeholder="Cari 1000+ tools... (mis. qr, pdf, kalkulator)" autocomplete="off" aria-label="Cari tools">
+      <button id="clearSearch" class="clear-btn" aria-label="Hapus pencarian" hidden>✕</button>
+    </div>
+  </div>
+  <nav class="cats" id="cats" aria-label="Kategori">
+    <button class="cat active" data-cat="Semua">Semua</button>
+    <button class="cat" data-cat="Favorit">♡ Favorit</button>
+    <button class="cat" data-cat="Teks">Teks</button>
+    <button class="cat" data-cat="Kalkulator">Kalkulator</button>
+    <button class="cat" data-cat="Generator">Generator</button>
+    <button class="cat" data-cat="Developer">Developer</button>
+    <button class="cat" data-cat="Gambar/File">Gambar</button>
+    <button class="cat" data-cat="Seru-seruan">Seru-seruan</button>
+    <button class="cat" data-cat="Utilitas">Utilitas</button>
+    <button class="cat" data-cat="Keamanan">Keamanan</button>
+    <button class="cat" data-cat="Android">Android</button>
+    <button class="cat" data-cat="AI">AI</button>
+    <button class="cat" data-cat="Extra">Extra</button>
+  </nav>
+</header>
+
+<main class="main">
+  <section class="hero" id="hero">
+    <div class="hero-badge">Ringan • Offline • Gratis</div>
+    <h1>1000+ Tools dalam satu web</h1>
+    <p>Alat berguna untuk kerja, belajar, konten, Android, sampai yang seru-seruan. Semua jalan di browser HP kamu.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n" id="statTotal">0</span><span class="stat-l">Tools</span></div>
+      <div class="stat"><span class="stat-n" id="statCats">0</span><span class="stat-l">Kategori</span></div>
+      <div class="stat"><span class="stat-n">0</span><span class="stat-l">Install</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="recentSection" hidden>
+    <div class="section-head">
+      <h2>Terakhir dipakai</h2>
+      <button class="link-btn" id="clearRecent">Hapus</button>
+    </div>
+    <div class="grid grid-recent" id="recentGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 id="listTitle">Semua Tools</h2>
+      <span class="count" id="resultCount"></span>
+    </div>
+    <div class="grid" id="toolsGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div class="empty-icon">🔎</div>
+      <p>Tidak ada tool yang cocok.</p>
+      <p class="muted">Coba kata kunci lain, misalnya "pdf", "warna", atau "kalkulator".</p>
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn secondary" id="loadMore" hidden>Muat lebih banyak</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="toolModal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="toolTitle">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <div class="modal-icon" id="toolIcon">T</div>
+        <div>
+          <h2 id="toolTitle">Tool</h2>
+          <p class="muted" id="toolDesc"></p>
+        </div>
+      </div>
+      <div class="modal-head-actions">
+        <button class="icon-btn" id="favToolBtn" aria-label="Favorit">♡</button>
+        <button class="icon-btn" id="closeModal" aria-label="Tutup">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="toolBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="aiModal" aria-hidden="true">
+  <div class="modal-backdrop" id="aiBackdrop"></div>
+  <div class="modal-sheet modal-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <div class="modal-icon ai-icon">🤖</div>
+        <div>
+          <h2 id="aiTitle">Pengaturan AI</h2>
+          <p class="muted">Pakai API key kamu sendiri. Key disimpan lokal di perangkat ini.</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="closeAi" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field">
+        <span>Provider</span>
+        <select id="aiProvider">
+          <option value="openai">OpenAI-compatible</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="custom">Custom Endpoint</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Endpoint URL</span>
+        <input id="aiEndpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions">
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <input id="aiModel" type="text" placeholder="gpt-4o-mini">
+      </label>
+      <label class="field">
+        <span>API Key</span>
+        <input id="aiKey" type="password" placeholder="sk-... / AIza...">
+      </label>
+      <p class="muted small">Catatan: request AI dikirim langsung dari browser ke endpoint yang kamu pilih. Jangan pakai key sensitif di perangkat umum.</p>
+      <div class="row-actions">
+        <button class="btn secondary" id="aiTest">Tes Koneksi</button>
+        <button class="btn" id="aiSave">Simpan</button>
+      </div>
+      <div id="aiStatus" class="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p><strong>Tools1000+</strong> — kumpulan tools ringan untuk Android.</p>
+  <p class="muted small">Dibuat untuk bekerja offline di browser. Beberapa fitur (AI, info jaringan/baterai) butuh izin atau koneksi.</p>
+</footer>
+
+<script src="js/tools-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

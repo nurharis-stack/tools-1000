@@ -1,0 +1,17 @@
+{
+  "name": "Tools1000+",
+  "short_name": "Tools1000+",
+  "description": "1000+ tools berguna untuk Android: teks, kalkulator, gambar, developer, AI, dan seru-seruan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "imagenes/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

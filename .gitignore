@@ -1,0 +1,5 @@
+.agent/
+.hefesto/
+.DS_Store
+node_modules/
+*.log
